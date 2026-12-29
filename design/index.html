@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月余 · 界面风格提案</title>
+  <style>
+    :root {
+      --paper: #f3eee4;
+      --panel: #fffbf3;
+      --ink: #201c15;
+      --muted: #7d7360;
+      --line: #e4dac8;
+      --accent: #e8c672;
+      --font: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 86% -8%, rgba(255, 252, 241, 0.95), transparent 64%),
+        radial-gradient(600px 420px at 3% 15%, rgba(231, 204, 148, 0.16), transparent 70%),
+        var(--paper);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      width: min(1480px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 44px 0 42px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 0 4px 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    .brand-mark { width: 26px; height: 26px; }
+
+    .brand-name {
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+    }
+
+    .meta {
+      padding-top: 5px;
+      color: #9a8f7a;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 0 4px 30px;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 0;
+      color: #211c14;
+      font-size: clamp(36px, 4.2vw, 56px);
+      line-height: 1.12;
+      font-weight: 650;
+      letter-spacing: -0.055em;
+    }
+
+    .intro-note {
+      max-width: 340px;
+      margin: 0 0 5px;
+      color: #807560;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .option {
+      position: relative;
+      padding: 13px 13px 17px;
+      border: 1px solid rgba(211, 196, 169, 0.66);
+      border-radius: 26px;
+      background: var(--panel);
+      box-shadow: 0 1px 2px rgba(63, 43, 10, 0.02), 0 22px 50px rgba(80, 56, 18, 0.07);
+      color: inherit;
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .option:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 2px 3px rgba(63, 43, 10, 0.025), 0 30px 65px rgba(80, 56, 18, 0.11);
+    }
+
+    .shot {
+      display: block;
+      border: 1px solid rgba(205, 190, 163, 0.6);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f6f1e7;
+      aspect-ratio: 1440 / 1024;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 8px 0;
+    }
+
+    .option-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .number {
+      color: #b3a58d;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      margin-left: 2px;
+      padding: 0 8px;
+      border: 1px solid #e2c784;
+      border-radius: 999px;
+      color: #8f6a21;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .description {
+      max-width: 520px;
+      margin: 8px 0 0;
+      color: #817660;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      color: #3d3220;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .open svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(40, 28, 9, 0.08);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 6px 0;
+      color: #9c907b;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer strong {
+      color: #746852;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .sheet { width: min(100% - 32px, 720px); padding-top: 28px; }
+      .masthead, .intro, .footer { padding-left: 2px; padding-right: 2px; }
+      .intro { display: block; }
+      .intro-note { margin-top: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .meta { display: none; }
+      .caption { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5" opacity=".32"/>
+          <path d="M16 4a12 12 0 0 0 0 24 15.5 15.5 0 0 1 0-24Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">月余</span>
+      </div>
+      <div class="meta">界面风格提案 · 四选一</div>
+    </header>
+
+    <section class="intro">
+      <h1>选一个你愿意每天打开的样子。</h1>
+      <p class="intro-note">同一套账本、同一组数据，只是气质不同。先看氛围，再决定后面的功能长在哪一种界面里。</p>
+    </section>
+
+    <main class="grid">
+      <a class="option" href="style-a.html">
+        <span class="shot"><img src="previews/style-a.png" alt="晨光风格预览"></span>
+        <div class="caption">
+          <div>
+            <div class="option-head">
+              <span class="number">01</span>
+              <h2>晨光</h2>
+              <span class="badge">推荐</span>
+            </div>
+            <p class="description">暖白与鹅黄，圆润轻盈，最接近 Apple 钱包的亲和感；重点数字一眼可见。</p>
+            <div class="dots" aria-hidden="true">
+              <span class="dot" style="background:#1d1b17"></span>
+              <span class="dot" style="background:#fffdf8"></span>
+              <span class="dot" style="background:#ebcb82"></span>
+              <span class="dot" style="background:#8d8679"></span>
+            </div>
+          </div>
+          <span class="open">打开完整预览
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="option" href="style-b.html">
+        <span class="shot"><img src="previews/style-b.png" alt="石墨风格预览"></span>
+        <div class="caption">
+          <div>
+            <div class="option-head">
+              <span class="number">02</span>
+              <h2>石墨</h2>
+            </div>
+            <p class="description">深色底与暖金点缀，数据感最强，适合夜里安静地看账单；鹅黄在暗色里更显温度。</p>
+            <div class="dots" aria-hidden="true">
+              <span class="dot" style="background:#0d0d0c"></span>
+              <span class="dot" style="background:#171614"></span>
+              <span class="dot" style="background:#e8c672"></span>
+              <span class="dot" style="background:#9c9586"></span>
+            </div>
+          </div>
+          <span class="open">打开完整预览
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="option" href="style-c.html">
+        <span class="shot"><img src="previews/style-c.png" alt="留白风格预览"></span>
+        <div class="caption">
+          <div>
+            <div class="option-head">
+              <span class="number">03</span>
+              <h2>留白</h2>
+            </div>
+            <p class="description">大面积白、极细线、超大字号；最克制，也最有展陈感和 Apple 官网式的干净。</p>
+            <div class="dots" aria-hidden="true">
+              <span class="dot" style="background:#1d1d1f"></span>
+              <span class="dot" style="background:#ffffff"></span>
+              <span class="dot" style="background:#f1dda6"></span>
+              <span class="dot" style="background:#a1a1a6"></span>
+            </div>
+          </div>
+          <span class="open">打开完整预览
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="option" href="style-d.html">
+        <span class="shot"><img src="previews/style-d.png" alt="手帖风格预览"></span>
+        <div class="caption">
+          <div>
+            <div class="option-head">
+              <span class="number">04</span>
+              <h2>手帖</h2>
+            </div>
+            <p class="description">纸张底色、衬线字和票据细节，像一本会记账的随身手帖；更有生活气，也更适合慢慢记。</p>
+            <div class="dots" aria-hidden="true">
+              <span class="dot" style="background:#f1eadb"></span>
+              <span class="dot" style="background:#2a2318"></span>
+              <span class="dot" style="background:#d9b05d"></span>
+              <span class="dot" style="background:#8d8067"></span>
+            </div>
+          </div>
+          <span class="open">打开完整预览
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="footer">
+      <span><strong>下一步</strong>：选定风格后，再进入导入、识别、分类与月度总结的完整页面。</span>
+      <span>预览按 1440 × 1024 绘制</span>
+    </footer>
+  </div>
+</body>
+</html>
